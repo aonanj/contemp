@@ -117,14 +117,14 @@ Power: 5 V tolerant variants.
 
 **Firmware**
 
-- Samples both sensors every 100 ms.
-- Rejects samples outside configurable bounds.
-- Applies exponential smoothing to improve accuracy of displayed values. 
-- Updates the tire temp line every 500 ms and the ambient temp line every 1000 ms.
-- Draws two visually distinct text tiles on the LCD so the rider can quickly glance at the status:
-   - Large (primary) text tile displays data from tire temp line. Displayed above static "Tire Temp" label.
-   - Smaller (50%) text tile displays data from ambient temp line (ambient temp intended only as a supplement to tire temp). Displayed above static "Ambient" label.
-- Color outputs that follow thresholds to enhance readability.
+1. Samples both sensors every 100 ms.
+2. Rejects samples outside configurable bounds.
+3. Applies exponential smoothing to improve accuracy of displayed values. 
+4. Updates the tire temp line every 500 ms and the ambient temp line every 1000 ms.
+5. Draws two visually distinct text tiles on the LCD so the rider can quickly glance at the status:
+    1. Large (primary) text tile displays data from tire temp line. Displayed above static "Tire Temp" label.
+    2. Smaller (50%) text tile displays data from ambient temp line (ambient temp intended only as a supplement to tire temp). Displayed above static "Ambient" label.
+6. Color outputs that follow thresholds to enhance readability.
 
 ---
 
