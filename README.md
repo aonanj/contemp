@@ -51,40 +51,40 @@
 
 1. Outputs of the IR temperature sensor and ambient temperature sensor are inputs into the Arduino microcontroller. 
 2. Microcontroller calculates and outputs values on a tire temp line and an ambient temp line to display on the LCD display. 
-    * Tire temp line: carries values indicative of the temperature at the surface to which the IR temperature sensor is directed (i.e., front-tire surface temperature). 
-    * Ambient temp line: carries values indicative of the ambient temperature of the motorcycle’s current operating environment. 
+    1. Tire temp line: carries values indicative of the temperature at the surface to which the IR temperature sensor is directed (i.e., front-tire surface temperature). 
+    2. Ambient temp line: carries values indicative of the ambient temperature of the motorcycle’s current operating environment. 
 3. Microcontroller calculates primary display value corresponding to (approximate) tire surface temperature based on multiple samples received on the IR sensor ("tire temp") line.
-    * Primary display value refreshed at 500ms intervals.
-    * Primary display value derived based on:
+    1. Primary display value refreshed at 500ms intervals.
+    2. Primary display value derived based on:
        1. Passthrough filter applied to each sample received on IR temp sensor line. Samples not within a reasonable range are discarded.
        2. Samples are timestamped on arrival, discarded when stale or replaced by fresh sample.
        3. Samples within a window are assigned respective weights based on corresponding timestamps.
        4. Exponential smoothing algorithm using weighted samples within the window applied so primary display value is gradually updated as tire surface temp meaningfully changes.
 4. Microcontroller calculates secondary display value corresponding to (approximate) ambient temperature based on multiple samples received on the ambient temp line.
-    * Secondary display value refreshed at 1000ms intervals.
-    * Secondary display value derived based on:
+    1. Secondary display value refreshed at 1000ms intervals.
+    2. Secondary display value derived based on:
        1. Passthrough filter applied to each sample received on ambient temp line. Samples not within a reasonable range are discarded.
        2. Samples are timestamped on arrival, discarded when stale or replaced by fresh sample.
        3. Samples within a window are assigned respective weights based on corresponding timestamps.
        4. Exponential smoothing algorithm using weighted samples within the window applied so secondary display value is updated when ambient temp meaningfully changes.
 5. Microcontroller staggers updates to primary display value and secondary display value. 
 6. Microcontroller instructs the LCD display to display primary value corresponding to tire temp line in one of: 
-    * **Red**: 90℉ ≤  first value
+    1. **Red**: 90℉ ≤  first value
       - Indicates tire grip at the contact patch is too low to maintain traction during countersteering or emergency braking.
-    * **Yellow**: 90℉ < first value ≤ 130℉ 
+    2. **Yellow**: 90℉ < first value ≤ 130℉ 
       - Indicates conservative countersteering may be utilized, but increased risk of traction loss at significant lean angles or abrupt emergency braking.
-    * **Green**: 130℉ < first value ≤ 185℉
+    3. **Green**: 130℉ < first value ≤ 185℉
       - Indicates optimal surface temperature to maintain tire grip at the contact patch.
-    * **Red**: 185℉ < first value
+    4. **Red**: 185℉ < first value
       - Indicates tire surface temperature at or near overheating state likely to cause reduced tire grip at the contact patch. 
 7. Microcontroller instructs the LCD display to display secondary value corresponding to ambient temp line in one of: 
-    * **Red**: 40℉ ≤  second value
+    1. **Red**: 40℉ ≤  second value
       - Indicates ambient temperature is low enough to reduce tire grip at the contact patch in most conditions.
-    * **Yellow**: 40℉ < second value ≤ 60℉ 
+    2. **Yellow**: 40℉ < second value ≤ 60℉ 
       - Indicates ambient temperature is low enough tire grip at the contact patch may be reduced in some conditions.
-    * **Green**: 60℉ < second value ≤ 100℉
+    3. **Green**: 60℉ < second value ≤ 100℉
       - Indicates optimal ambient temperature to maintain tire grip at the contact patch.
-    * **Red**: 100℉ < second value
+    4. **Red**: 100℉ < second value
       - Indicates ambient temperature is high enough to reduce tire grip at the contact patch in most conditions (high ambient temperature causes air expansion inside the tires). 
 
 ---
@@ -166,7 +166,7 @@ arduino-cli upload --fqbn arduino:megaavr:nona4809 -p /dev/ttyUSB0
 
 ---
 
-## Planned Features
+## Future Extensions
 
 1. User-configurable thresholds
 2. Single indicator for estimated tire grip, aggregates and weights samples from both input lines. 
